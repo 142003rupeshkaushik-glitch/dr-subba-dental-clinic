@@ -51,7 +51,7 @@ export function Hero() {
         <div className="absolute right-0 top-0 hidden h-full w-[46%] dot-grid opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent)] lg:block" />
       </motion.div>
 
-      <div className="container-x grid items-center gap-10 pb-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:pb-24">
+      <div className="container-x grid items-center gap-10 pb-14 lg:items-start lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:pb-24">
         {/* LEFT */}
         <div className="relative z-10">
           {/* 2. eyebrow */}
@@ -133,7 +133,7 @@ export function Hero() {
         </div>
 
         {/* RIGHT — photo composition */}
-        <div className="relative mx-auto w-full max-w-[640px] lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-[640px] lg:mt-6 lg:max-w-none">
           {/* soft blue shape behind photo */}
           <motion.div
             style={{ y: yDeco }}

@@ -1,5 +1,18 @@
 # Functional testing report
 
+## Redesign re-test (brand refresh, 7 Dec 2026)
+The full suite was re-run after the palette, hero, image-system and section redesign:
+- **E2E:** 58/58 passed (`tests/functional.e2e.cjs`). The "Learn More" test now starts with a fresh document load, because a bare hash change on the same page never reaches `networkidle`.
+- **axe-core:** 0 violations on `/`, `/about`, `/treatments/dental-implants`, `/contact` and `/privacy-policy`.
+- **Lighthouse (home):**
+  - Mobile: performance 95, accessibility 100, best practices 100, SEO 100. LCP 0.8 s, CLS 0.
+  - Desktop: performance 99, accessibility 100, best practices 100, SEO 100. LCP 0.4 s, CLS 0.07.
+- **Overflow:** none at 1440, 1280, 1024, 768, 390 or 360 px on `/`, `/about`, a treatment page or `/contact`.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, no heading, text, image or control is left at zero opacity, and every clip-path reveal ends fully open.
+- **Stock images:** each one carries a "Representative image" label. Doctor portraits fall back to a monogram, and the exterior photo is hidden until a real one is supplied.
+
+The original report follows.
+
 Run on 7 Dec 2026 against production builds served with `vite preview`, using Chromium (Playwright).
 
 ## How the booking flow was tested end-to-end
@@ -91,7 +104,7 @@ Two builds were tested:
 - Keyboard: skip link; focus-visible rings; drawer and dialogs trap focus, close on Escape and restore focus; FAQ toggles with Enter/Space; carousel works with arrow keys.
 - Form: labelled fields, `aria-invalid` + `aria-describedby` errors, focus moves to the first invalid field, and errors/success are announced (`role="alert"` / `role="status"`).
 - `prefers-reduced-motion`: Framer Motion `reducedMotion="user"`, CSS animations disabled, custom cursor off, smooth scroll off; verified no content is left hidden.
-- Text contrast: the brand MUTED `#647786` measures 4.4:1 on pale/ice backgrounds, just under AA. Text therefore uses `#5B6E7D` (≥4.6:1), and small sky-blue text uses `#1A7499`. The brand tokens in `:root` are unchanged.
+- Text contrast: the brand MUTED `#647786` measures 4.4:1 on pale/ice backgrounds, just under AA. Text therefore uses `#5B6E7D` (≥4.6:1), and small blue text and buttons use the derived `#0F67C6` (brand `#2391FF` is 3.2:1 on white). Headings use `#0B2E57`.
 
 ## Lighthouse (home page)
 | | Performance | Accessibility | Best practices | SEO |

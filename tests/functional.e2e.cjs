@@ -280,8 +280,11 @@ function nextSunday() {
 
   // ---------- Pages ----------
   await test('"Learn More" opens the treatment detail page', async () => {
-    await page.goto(CFG + '/#treatments', { waitUntil: 'networkidle' })
-    await page.getByRole('link', { name: 'Learn more about Root Canal Treatment' }).click()
+    // a fresh document load (a bare hash change on the same page never fires networkidle)
+    await page.goto(CFG + '/?from=test#treatments', { waitUntil: 'domcontentloaded' })
+    const learn = page.getByRole('link', { name: 'Learn more about Root Canal Treatment' })
+    await learn.waitFor()
+    await learn.click()
     await page.waitForURL('**/treatments/root-canal-treatment')
     await page.locator('h1', { hasText: 'Root Canal Treatment' }).waitFor()
     const h1 = await page.locator('h1').innerText()
