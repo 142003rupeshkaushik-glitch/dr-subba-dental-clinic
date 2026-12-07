@@ -2,31 +2,42 @@
 @import "./animations.css";
 
 :root {
-  --primary: #60C1E5;
-  --secondary: #005A9C;
+  /* ===== Brand palette (confirmed) ===== */
+  --primary: #2391FF;     /* primary blue */
+  --secondary: #65D0F4;   /* sky blue */
+  --accent: #FFF83F;      /* smile yellow — accents only */
   --white: #FFFFFF;
-  --ice-blue: #EAF7FC;
-  --pale-blue: #F4FAFD;
+  --background: #F2F8FF;  /* light blue background */
+  --surface: #EAF6FF;     /* pale blue */
   --text: #263746;
   --muted: #647786;
   --border: #DCEAF1;
-  /* derived */
-  --secondary-ink: #003F6E;
-  /* AA-contrast text shades (brand tokens above stay unchanged) */
-  --primary-ink: #1A7499; /* sky-blue for small text: >=4.5:1 on white/pale/ice */
-  --muted-aa: #5B6E7D;   /* muted text: >=4.5:1 on white/pale/ice */
-  --shadow-soft: 0 1px 2px rgba(0, 63, 110, 0.04), 0 8px 24px -8px rgba(0, 63, 110, 0.12);
-  --shadow-lift: 0 2px 4px rgba(0, 63, 110, 0.05), 0 24px 48px -16px rgba(0, 63, 110, 0.22);
+
+  /* ===== Accessible derived tones =====
+     #2391FF is 3.2:1 on white — great for fills, icons and large display text,
+     but too light for small text or white button labels (WCAG AA needs 4.5:1). */
+  --primary-deep: #0F67C6;  /* buttons, links, small blue text: 5.6:1 on white, 5.2:1 on #F2F8FF */
+  --primary-display: #1C7FE6; /* large accent headings: >=3:1 on all light surfaces */
+  --ink: #0B2E57;           /* headings / navy surfaces */
+  --muted-aa: #5B6E7D;      /* muted text on tinted surfaces (>=4.6:1) */
+
+  --shadow-soft: 0 1px 2px rgba(11, 46, 87, 0.04), 0 8px 24px -10px rgba(11, 46, 87, 0.12);
+  --shadow-lift: 0 2px 4px rgba(11, 46, 87, 0.05), 0 22px 44px -18px rgba(11, 46, 87, 0.22);
   --nav-h: 76px;
 }
 
 @theme {
-  --color-primary: #60C1E5;
-  --color-secondary: #005A9C;
-  --color-ink: #003F6E;
-  --color-sky-ink: #1A7499;
-  --color-ice: #EAF7FC;
-  --color-pale: #F4FAFD;
+  /* Tailwind utilities map onto the brand system */
+  --color-brand: #2391FF;
+  --color-primary: #2391FF;
+  --color-secondary: #0F67C6;   /* legacy utility name → accessible deep brand blue */
+  --color-sky: #65D0F4;
+  --color-sun: #FFF83F;
+  --color-ink: #0B2E57;
+  --color-sky-ink: #1C7FE6;
+  --color-ice: #EAF6FF;
+  --color-surface: #EAF6FF;
+  --color-pale: #F2F8FF;
   --color-body: #263746;
   --color-muted: #5B6E7D;
   --color-line: #DCEAF1;
@@ -56,13 +67,14 @@
   h1, h2, h3, .font-display {
     font-family: var(--font-serif);
     font-weight: 400;
-    color: var(--secondary);
+    color: var(--ink);
     letter-spacing: -0.01em;
     line-height: 1.08;
   }
-  ::selection { background: var(--primary); color: #fff; }
+  ::selection { background: var(--accent); color: var(--ink); }
   :focus-visible {
     outline: 3px solid var(--primary);
+    outline-offset: 3px;
     outline-offset: 3px;
     border-radius: 8px;
   }
@@ -86,14 +98,15 @@
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--primary-ink);
+    color: var(--primary-deep);
   }
   .eyebrow::before {
     content: "";
-    width: 28px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--primary);
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(35, 145, 255, .9);
   }
 
   .h-display { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.3rem); }
@@ -103,7 +116,7 @@
 
   /* Buttons */
   .btn {
-    --btn-bg: var(--secondary);
+    --btn-bg: var(--primary-deep);
     --btn-fg: #fff;
     position: relative;
     display: inline-flex;
@@ -126,37 +139,57 @@
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
   }
-  .btn::after {
+  .btn svg { flex-shrink: 0; }
+  /* Primary: brand blue with a sweep of #2391FF and a smile-yellow ring on hover */
+  .btn::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(120% 120% at 0% 0%, rgba(255,255,255,.22), transparent 55%);
-    opacity: 0;
-    transition: opacity .35s;
+    background: linear-gradient(100deg, var(--primary-deep) 0%, #1A7FEA 60%, var(--primary-deep) 100%);
+    background-size: 220% 100%;
+    background-position: 100% 0;
+    transition: background-position .6s var(--ease-smooth);
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(0, 90, 156, .55); }
-  .btn:hover::after { opacity: 1; }
-  .btn:active { transform: translateY(0) scale(.98); box-shadow: none; }
+  .btn:hover::before { background-position: 0 0; }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent), 0 16px 30px -14px rgba(15, 103, 198, .7);
+  }
+  .btn:active { transform: translateY(0) scale(.98); }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
-  .btn svg { flex-shrink: 0; }
   .btn .btn-arrow { transition: transform .35s var(--ease-smooth); }
   .btn:hover .btn-arrow { transform: translateX(4px); }
+  /* Small yellow "smile" chip that holds an arrow */
+  .btn .btn-chip {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-right: -0.7rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--ink);
+    transition: transform .4s var(--ease-smooth);
+  }
+  .btn:hover .btn-chip { transform: translateX(3px) rotate(-8deg); }
 
-  .btn-sky { --btn-bg: var(--primary); --btn-fg: #00335A; }
-  .btn-sky:hover { box-shadow: 0 14px 30px -12px rgba(96, 193, 229, .8); }
-  .btn-outline {
-    --btn-bg: transparent;
-    --btn-fg: var(--secondary);
-    box-shadow: inset 0 0 0 1.5px var(--secondary);
-  }
-  .btn-outline:hover { --btn-bg: var(--secondary); --btn-fg: #fff; }
-  .btn-ghost-light {
-    --btn-bg: rgba(255,255,255,.1);
-    --btn-fg: #fff;
-    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5);
-  }
-  .btn-ghost-light:hover { --btn-bg: #fff; --btn-fg: var(--secondary); }
+  .btn-outline { --btn-bg: transparent; --btn-fg: var(--primary-deep); box-shadow: inset 0 0 0 1.5px var(--primary-deep); }
+  .btn-outline::before { background: var(--surface); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-smooth); }
+  .btn-outline:hover::before { transform: scaleX(1); }
+  .btn-outline:hover { box-shadow: inset 0 0 0 1.5px var(--primary-deep), 0 12px 24px -16px rgba(15,103,198,.6); }
+
+  .btn-sun { --btn-fg: var(--ink); }
+  .btn-sun::before { background: var(--accent); }
+  .btn-sun:hover { box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 16px 30px -14px rgba(255, 248, 63, .7); }
+
+  .btn-ghost-light { --btn-bg: transparent; --btn-fg: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
+  .btn-ghost-light::before { background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-smooth); }
+  .btn-ghost-light:hover { --btn-fg: var(--ink); box-shadow: 0 0 0 3px rgba(255,248,63,.9); }
+  .btn-ghost-light:hover::before { transform: scaleX(1); }
+  /* legacy alias */
+  .btn-sky { --btn-fg: var(--ink); }
+  .btn-sky::before { background: var(--accent); }
   .btn-sm { min-height: 44px; padding: .6rem 1.15rem; font-size: .76rem; }
 
   .link-underline {
@@ -168,7 +201,7 @@
   .card {
     background: #fff;
     border: 1px solid var(--border);
-    border-radius: 28px;
+    border-radius: 22px;
     box-shadow: var(--shadow-soft);
   }
 
@@ -186,13 +219,13 @@
     transition: border-color .25s, box-shadow .25s, background-color .25s;
     appearance: none;
   }
-  .field::placeholder { color: #8A9AA7; }
+  .field::placeholder { color: #7D8D9A; }
   .field:hover { border-color: #BFDCEA; }
-  .field:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(96,193,229,.22); }
+  .field:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(35,145,255,.18); }
   .field[aria-invalid="true"] { border-color: var(--color-danger); background: #FFF8F7; }
   .field[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(180,35,24,.15); }
   select.field {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23005A9C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230F67C6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
     padding-right: 2.6rem;
@@ -201,12 +234,12 @@
 
   .grain-bg {
     background:
-      radial-gradient(60% 50% at 85% 10%, rgba(96,193,229,.18), transparent 70%),
-      radial-gradient(50% 40% at 5% 90%, rgba(96,193,229,.10), transparent 70%),
+      radial-gradient(60% 50% at 85% 10%, rgba(101,208,244,.22), transparent 70%),
+      radial-gradient(50% 40% at 5% 90%, rgba(35,145,255,.08), transparent 70%),
       var(--white);
   }
   .dot-grid {
-    background-image: radial-gradient(rgba(0,90,156,.12) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(35,145,255,.16) 1px, transparent 1px);
     background-size: 22px 22px;
   }
 }

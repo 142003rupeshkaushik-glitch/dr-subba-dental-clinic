@@ -10,3 +10,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+declare module 'virtual:clinic-images' {
+  export const availableClinicImages: string[]
+}

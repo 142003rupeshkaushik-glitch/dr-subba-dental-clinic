@@ -19,10 +19,15 @@ Nothing below has been invented. Each item is either shown with information the 
 - [ ] Opening hours, address and landmark (also in `index.html` JSON-LD).
 - [ ] Privacy Policy text: have it reviewed for the clinic's actual data practices and retention period.
 
+## Images
+- [ ] **Replace stock with clinic photos**: add real photos to `public/images/clinic/` using the names in its README. They replace the "Representative image" stock automatically on the next build.
+- [ ] **Verify stock licences**: open each Pexels page in `IMAGE_CREDITS.md`, confirm the Pexels License and record photographer credits. This could not be checked from the build environment.
+
 ## Hidden until confirmed
 - [ ] **Dr. Sachin Deep Singh**: set `published: true` and add qualifications and intro in `src/data/doctors.ts`.
 - [ ] **WhatsApp**: set `VITE_WHATSAPP_ENABLED=true` once the number is confirmed on WhatsApp.
 - [ ] **Patient reviews carousel**: add verified Google reviews verbatim to `src/data/testimonials.ts`.
 - [ ] **Social icons**: add verified profile URLs to `clinic.social`.
-- [ ] **Photography**: real doctor portraits (`doctors.ts → photo`) and clinic photos (`src/data/media.ts`). Monograms and illustrated panels are used meanwhile. No stock or AI faces are presented as the clinic.
+- [ ] **Doctor portraits**: drop `doctor-neelam.jpg`, `doctor-prithvi.jpg` (and `doctor-sachin.jpg`) into `public/images/clinic/`. Monograms are shown until then; no stock or AI faces are ever used for doctors.
+- [ ] **Clinic exterior photo**: `public/images/clinic/clinic-exterior.jpg`. The Location section shows it only once it exists.
 - [ ] **Consultation fees**: intentionally not published.

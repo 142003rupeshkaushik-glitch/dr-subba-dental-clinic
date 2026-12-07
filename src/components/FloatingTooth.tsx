@@ -37,21 +37,21 @@ export function FloatingTooth({ className = '', delay = 0 }: { className?: strin
     >
       <motion.div style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }} className="relative">
         <div className="anim-float">
-          <svg viewBox="0 0 400 360" className="w-full h-auto overflow-visible drop-shadow-[0_30px_40px_rgba(0,90,156,0.22)]">
+          <svg viewBox="0 0 400 360" className="w-full h-auto overflow-visible drop-shadow-[0_30px_40px_rgba(15,103,198,0.22)]">
             <defs>
               <radialGradient id="ft-body" cx="35%" cy="28%" r="80%">
                 <stop offset="0" stopColor="#FFFFFF" />
-                <stop offset=".45" stopColor="#F4FAFD" />
-                <stop offset=".8" stopColor="#D6EEF8" />
-                <stop offset="1" stopColor="#A9DBEF" />
+                <stop offset=".45" stopColor="#F2F8FF" />
+                <stop offset=".8" stopColor="#DDF1FD" />
+                <stop offset="1" stopColor="#A8E0F7" />
               </radialGradient>
               <linearGradient id="ft-depth" x1="0" y1="0" x2="0" y2="1">
-                <stop offset=".45" stopColor="#005A9C" stopOpacity="0" />
-                <stop offset="1" stopColor="#005A9C" stopOpacity=".28" />
+                <stop offset=".45" stopColor="#2391FF" stopOpacity="0" />
+                <stop offset="1" stopColor="#2391FF" stopOpacity=".28" />
               </linearGradient>
               <linearGradient id="ft-rim" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#FFFFFF" />
-                <stop offset="1" stopColor="#60C1E5" />
+                <stop offset="1" stopColor="#65D0F4" />
               </linearGradient>
               <radialGradient id="ft-shine" cx="50%" cy="50%" r="50%">
                 <stop offset="0" stopColor="#fff" stopOpacity=".95" />
@@ -69,13 +69,13 @@ export function FloatingTooth({ className = '', delay = 0 }: { className?: strin
             <g clipPath="url(#ft-clip)">
               <motion.ellipse cx="140" cy="60" rx="58" ry="34" fill="url(#ft-shine)" style={{ x: shineX }} />
               <path d="M110 230c10 50 22 76 34 76" stroke="#fff" strokeOpacity=".7" strokeWidth="6" strokeLinecap="round" fill="none" />
-              <path d="M150 150c26 24 74 24 100 0" stroke="#60C1E5" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" fill="none" />
+              <path d="M150 150c26 24 74 24 100 0" stroke="#2391FF" strokeOpacity=".35" strokeWidth="7" strokeLinecap="round" fill="none" />
             </g>
           </svg>
         </div>
       </motion.div>
       {/* floor shadow */}
-      <div className="mx-auto -mt-2 h-5 w-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,90,156,.28),transparent)] anim-shadow" />
+      <div className="mx-auto -mt-2 h-5 w-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(15,103,198,.28),transparent)] anim-shadow" />
       {/* sparkles */}
       <svg viewBox="0 0 24 24" className="absolute right-[6%] top-[6%] w-7 text-primary anim-twinkle" style={{ animationDelay: '0.4s' }}>
         <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z" fill="currentColor" />

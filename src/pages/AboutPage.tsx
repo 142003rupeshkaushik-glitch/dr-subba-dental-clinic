@@ -8,6 +8,14 @@ import { track } from '../lib/analytics'
 import { useNav } from '../lib/navigation'
 import { useSeo } from '../lib/seo'
 import { PageHero } from './PageHero'
+import { resolveImage, type ClinicImageKey } from '../data/images'
+import { SmartImage } from '../components/SmartImage'
+
+// Real clinic photos appear here as they are added; slots without one are skipped.
+const gallery = (['reception', 'treatmentRoom', 'equipment', 'consultation', 'exterior'] as ClinicImageKey[])
+  .map(resolveImage)
+  .filter(Boolean)
+  .filter((img, i, arr) => arr.findIndex((x) => x!.src === img!.src) === i)
 
 export default function AboutPage() {
   const { requestBooking } = useNav()
@@ -56,6 +64,22 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      {gallery.length > 0 && (
+        <section className="pb-20" aria-labelledby="gallery-title">
+          <div className="container-x">
+            <Reveal>
+              <h2 id="gallery-title" className="h-section">Inside the clinic</h2>
+            </Reveal>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {gallery.map((img, i) => (
+                <Reveal key={img!.src} delay={i * 0.08}>
+                  <SmartImage image={img} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="aspect-[4/3] w-full rounded-[20px]" />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <Doctors />
       <WhyChooseUs />
     </>

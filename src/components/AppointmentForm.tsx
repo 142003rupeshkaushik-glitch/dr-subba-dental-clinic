@@ -10,6 +10,10 @@ import { SubmissionError, isSupabaseConfigured, submitAppointmentLead } from '..
 import { emptyForm, isSunday, maxBookingDate, normaliseIndianMobile, timeSlots, todayIST, validate, type FormErrors, type FormValues } from '../lib/validation'
 import { LineReveal, Reveal, ease } from './motion'
 import { OpenStatus } from './OpenStatus'
+import { SmartImage } from './SmartImage'
+import { resolveImage } from '../data/images'
+
+const consultImage = resolveImage('consultation')
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -189,8 +193,8 @@ export function AppointmentForm() {
   const sundayPicked = values.preferred_date && isSunday(values.preferred_date)
 
   return (
-    <section id="appointment" aria-labelledby="appointment-title" className="section-y relative overflow-hidden bg-gradient-to-b from-white via-ice/70 to-white">
-      <div className="pointer-events-none absolute -left-40 top-20 h-[480px] w-[480px] rounded-full bg-[radial-gradient(closest-side,rgba(96,193,229,.25),transparent)]" aria-hidden="true" />
+    <section id="appointment" aria-labelledby="appointment-title" className="section-y relative overflow-hidden bg-gradient-to-b from-white via-pale to-white">
+      <div className="pointer-events-none absolute -left-40 top-20 h-[480px] w-[480px] rounded-full bg-[radial-gradient(closest-side,rgba(101,208,244,.25),transparent)]" aria-hidden="true" />
       <div className="container-x grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:self-start">
           <Reveal>
@@ -200,7 +204,10 @@ export function AppointmentForm() {
           <Reveal delay={0.1}>
             <p className="lede mt-6">Share a few details and your preferred time. The clinic will call you to confirm your appointment.</p>
           </Reveal>
-          <Reveal delay={0.2} className="mt-8 space-y-4">
+          <Reveal delay={0.15} className="mt-8 hidden lg:block">
+            <SmartImage image={consultImage} sizes="34vw" position="50% 40%" className="aspect-[16/10] w-full rounded-[24px_80px_24px_24px]" />
+          </Reveal>
+          <Reveal delay={0.2} className="mt-6 space-y-4">
             <div className="flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-line">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-ice text-secondary">
                 <CalendarCheck size={22} />

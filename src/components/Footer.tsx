@@ -35,18 +35,18 @@ export function Footer() {
   const { requestBooking } = useNav()
   return (
     <footer className="relative overflow-hidden bg-ink pb-[84px] text-white/75 sm:pb-0" aria-labelledby="footer-title">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(96,193,229,.25),transparent)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(101,208,244,.25),transparent)]" aria-hidden="true" />
       <div className="container-x relative">
         {/* CTA band */}
         <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 py-16 lg:flex-row lg:items-center">
           <div>
-            <SmileLine stroke="#60C1E5" className="w-24" width={6} />
+            <SmileLine stroke="#FFF83F" className="w-24" width={6} />
             <p id="footer-title" className="mt-4 font-serif text-[clamp(2.2rem,1.5rem+2.6vw,3.6rem)] leading-[1.05] text-white">
               {clinic.footerTagline}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <button type="button" className="btn btn-sky" onClick={() => requestBooking({ source: 'footer' })}>
+            <button type="button" className="btn btn-sun" onClick={() => requestBooking({ source: 'footer' })}>
               Book Appointment
             </button>
             <a href={clinic.phone.tel} className="btn btn-ghost-light" onClick={() => track('phone_call_click', { source: 'footer' })}>
@@ -75,7 +75,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Quick links">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky">Explore</p>
             <ul className="mt-5 space-y-2.5 text-sm">
               {quick.map((q) => (
                 <li key={q.id}>
@@ -91,7 +91,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Treatments">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Treatments</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky">Treatments</p>
             <ul className="mt-5 space-y-2.5 text-sm">
               {treatments.map((t) => (
                 <li key={t.slug}>
@@ -104,7 +104,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Visit</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky">Visit</p>
             <address className="mt-5 text-sm not-italic leading-relaxed">
               {clinic.address.line1},<br />
               {clinic.address.line2},<br />
@@ -115,7 +115,7 @@ export function Footer() {
             <a href={links.directions} target="_blank" rel="noopener noreferrer" onClick={() => track('directions_click', { source: 'footer' })} className="link-underline mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white">
               <Navigation size={15} /> Get Directions
             </a>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Hours</p>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-sky">Hours</p>
             <p className="mt-3 text-sm">
               Mon – Sat: 10:00 AM – 1:30 PM
               <br />

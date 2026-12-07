@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Check } from 'lucide-react'
 import { useRef } from 'react'
-import { media } from '../data/media'
+import { resolveImage } from '../data/images'
+import { SmartImage } from './SmartImage'
 import { LineReveal, Reveal, fadeUp, stagger } from './motion'
 import { SmileLine } from './Smile'
 import { FloatingTooth } from './FloatingTooth'
@@ -14,30 +15,24 @@ const points = [
   ['Long-standing patient relationships', 'We value continuity — getting to know you, your history and your family’s needs over time.'],
 ]
 
+const whyImage = resolveImage('doctorPatient')
+
 export function WhyChooseUs() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [60, -60])
 
   return (
-    <section ref={ref} aria-labelledby="why-title" className="section-y relative overflow-hidden bg-ice/60">
+    <section ref={ref} aria-labelledby="why-title" className="section-y relative overflow-hidden bg-pale">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <motion.div style={{ y }} className="relative">
-          <div className="relative aspect-square overflow-hidden rounded-[48px] bg-gradient-to-br from-secondary to-ink">
-            {media.whyChooseUs ? (
-              <img src={media.whyChooseUs.src} alt={media.whyChooseUs.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-            ) : (
-              <>
-                <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_30%_20%,rgba(96,193,229,.5),transparent_70%)]" aria-hidden="true" />
-                <div className="absolute left-1/2 top-[42%] w-[52%] -translate-x-1/2 -translate-y-1/2">
-                  <FloatingTooth />
-                </div>
-                <div className="absolute inset-x-8 bottom-8 sm:inset-x-10 sm:bottom-10">
-                  <SmileLine stroke="#60C1E5" className="w-24" width={6} />
-                  <p className="mt-3 font-serif text-[clamp(1.5rem,1.1rem+1.4vw,2.2rem)] leading-tight text-white">Creating healthier smiles, one visit at a time.</p>
-                </div>
-              </>
-            )}
+        <motion.div style={{ y }} className="relative pb-8">
+          <SmartImage image={whyImage} reveal sizes="(min-width: 1024px) 44vw, 92vw" position="40% 50%" className="aspect-square w-full rounded-[120px_32px_32px_32px]" labelPosition="top-right" />
+          <div className="absolute -bottom-6 left-4 right-10 rounded-2xl bg-secondary p-6 text-white shadow-[var(--shadow-lift)] sm:left-8 sm:right-auto sm:max-w-sm">
+            <SmileLine stroke="#FFF83F" className="w-20" width={7} />
+            <p className="mt-3 font-serif text-[clamp(1.35rem,1.1rem+1vw,1.9rem)] leading-tight text-white">Creating healthier smiles, one visit at a time.</p>
+          </div>
+          <div className="pointer-events-none absolute -left-6 -top-10 hidden w-24 lg:block" aria-hidden="true">
+            <FloatingTooth />
           </div>
         </motion.div>
 
@@ -49,7 +44,7 @@ export function WhyChooseUs() {
           <motion.ol className="mt-10 space-y-3" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -10% 0px' }} variants={stagger(0.1)}>
             {points.map(([t, d]) => (
               <motion.li key={t} variants={fadeUp} className="group flex gap-4 rounded-2xl bg-white/70 p-5 ring-1 ring-line transition duration-500 hover:bg-white hover:shadow-[var(--shadow-soft)]">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/20 text-secondary transition-colors duration-500 group-hover:bg-secondary group-hover:text-white">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-secondary transition-colors duration-500 group-hover:bg-sun group-hover:text-ink">
                   <Check size={18} strokeWidth={2.4} />
                 </span>
                 <span>

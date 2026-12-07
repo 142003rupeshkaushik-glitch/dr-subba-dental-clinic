@@ -34,7 +34,7 @@ export function Logo({ onClick, light = false }: { onClick?: () => void; light?:
         <span className={`block font-serif text-[1.18rem] sm:text-[1.3rem] ${light ? 'text-white' : 'text-secondary'}`}>
           Dr Subba&rsquo;s
         </span>
-        <span className={`mt-1 block text-[0.62rem] font-semibold uppercase tracking-[0.22em] ${light ? 'text-white/70' : 'text-sky-ink'}`}>
+        <span className={`mt-1 block text-[0.62rem] font-semibold uppercase tracking-[0.22em] ${light ? 'text-white/70' : 'text-secondary'}`}>
           Dental Clinic
         </span>
       </span>
@@ -115,13 +115,13 @@ export function Navbar() {
     return () => mq.removeEventListener('change', fn)
   }, [])
 
-  const solid = scrolled || open || pathname !== '/'
+  const solid = scrolled || open
   const isActive = (id: SectionId) => pathname === '/' && active === id
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-        solid ? 'bg-white/90 shadow-[0_1px_0_var(--border),0_10px_30px_-18px_rgba(0,63,110,.25)] backdrop-blur-xl' : 'bg-transparent'
+        solid ? 'bg-white/95 shadow-[0_1px_0_var(--border),0_12px_30px_-20px_rgba(11,46,87,.3)] backdrop-blur-xl' : 'bg-white'
       }`}
     >
       <nav className="container-x flex h-[var(--nav-h)] items-center justify-between gap-4" aria-label="Main">
@@ -134,11 +134,13 @@ export function Navbar() {
                 to={n.id}
                 aria-current={isActive(n.id) ? 'location' : undefined}
                 className={`relative rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors xl:px-4 ${
-                  isActive(n.id) ? 'text-secondary' : 'text-body/80 hover:text-secondary'
+                  isActive(n.id) ? 'text-secondary' : 'text-ink/80 hover:text-secondary'
                 }`}
               >
                 {isActive(n.id) && (
-                  <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-ice" transition={{ duration: 0.5, ease }} />
+                  <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-surface" transition={{ duration: 0.5, ease }}>
+                    <span className="absolute -bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-sun ring-2 ring-white" />
+                  </motion.span>
                 )}
                 {n.label}
               </SectionLink>
@@ -162,13 +164,16 @@ export function Navbar() {
           >
             <Phone size={16} /> {clinic.phone.display}
           </a>
-          <button type="button" onClick={() => requestBooking({ source: 'navbar' })} className="btn btn-sm hidden sm:inline-flex">
-            <CalendarHeart size={16} /> Book Appointment
+          <button type="button" onClick={() => requestBooking({ source: 'navbar' })} className="btn btn-sm hidden pr-2.5 sm:inline-flex">
+            Book Appointment
+            <span className="btn-chip !mr-0 !h-7 !w-7" aria-hidden="true">
+              <CalendarHeart size={14} />
+            </span>
           </button>
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ice text-secondary transition hover:bg-primary hover:text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-secondary transition hover:bg-sun hover:text-ink lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-drawer"
             aria-label={open ? 'Close menu' : 'Open menu'}

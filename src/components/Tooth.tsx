@@ -10,12 +10,12 @@ export function ToothMark({ className = '', ...rest }: SVGProps<SVGSVGElement>) 
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" {...rest}>
       <defs>
         <linearGradient id="tm-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#60C1E5" />
-          <stop offset="1" stopColor="#005A9C" />
+          <stop offset="0" stopColor="#65D0F4" />
+          <stop offset="1" stopColor="#2391FF" />
         </linearGradient>
       </defs>
       <path d={TOOTH_PATH} fill="url(#tm-g)" />
-      <path d="M21 24c4 6 18 6 22 0" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" fill="none" />
+      <path d="M21 24c4 6 18 6 22 0" stroke="#FFF83F" strokeWidth="3.6" strokeLinecap="round" fill="none" />
     </svg>
   )
 }

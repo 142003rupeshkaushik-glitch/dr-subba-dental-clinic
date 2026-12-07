@@ -60,14 +60,35 @@ All business facts live in **one place**, so the page, footer and structured dat
 | File | What |
 |---|---|
 | `src/data/clinic.ts` | Name, phone, address, hours, coordinates, rating, social links, WhatsApp |
-| `src/data/doctors.ts` | Doctor profiles (`published: false` hides a profile; `photo` path once supplied) |
+| `src/data/doctors.ts` | Doctor profiles (`published: false` hides a profile; portrait via `imageKey` → `public/images/clinic/doctor-*.jpg`) |
 | `src/data/treatments.ts` | Treatment list, card copy and detail-page copy (SEO title/description per page) |
 | `src/data/testimonials.ts` | **Verified Google reviews only**, copied verbatim. Empty = no carousel. |
-| `src/data/media.ts` | Real clinic photography (About, Why Choose Us panels) |
+| `src/data/images.ts` | Image slots, alt text and stock fallbacks (see Images below) |
 | `index.html` | Static `Dentist` JSON-LD. Keep it in sync with `clinic.ts`. |
 
 If you add or rename a treatment, update `src/data/treatments.ts`, the `TREATMENT_SLUGS` list in
 `vite.config.ts` (sitemap), and the `appointment_leads_treatment_chk` constraint in SQL.
+
+## Images
+
+- **Clinic photos**: put real photos in `public/images/clinic/` using the filenames in that folder's README,
+  for example `hero-clinic.jpg` or `doctor-neelam.jpg`. The `clinicImagesPlugin.ts` Vite plugin detects them
+  at build time, and in dev it watches the folder. `src/data/images.ts` (`resolveImage`) prefers a real photo
+  and falls back to temporary stock.
+- **Stock**: the images in `public/images/stock/` always carry a "Representative image" label. Their sources
+  and licence status are listed in [`IMAGE_CREDITS.md`](IMAGE_CREDITS.md). Doctors and the exterior have no
+  stock fallback.
+
+## Brand palette
+
+The colours are defined in `src/styles/globals.css` (`:root` and `@theme`):
+
+- Primary `#2391FF` and secondary `#65D0F4`.
+- Yellow accent `#FFF83F`, used only for highlights and under dark text.
+- Background `#F2F8FF`, surface `#EAF6FF`, text `#263746`, border `#DCEAF1`.
+
+For WCAG AA contrast, small text and buttons use derived deep tones: `--primary-deep #0F67C6`,
+`--ink #0B2E57` for headings and `--muted-aa #5B6E7D`.
 
 ## Deploy
 
@@ -84,7 +105,7 @@ src/
                 FloatingTooth, Smile (signature smile line), Tooth (logo + treatment icons), Modal, …
   pages/        Home, AboutPage, TreatmentPage, ContactPage, PrivacyPolicy, NotFound
   lib/          supabase.ts, analytics.ts, validation.ts, navigation.tsx (section scroll + booking), seo.ts
-  data/         clinic.ts, doctors.ts, treatments.ts, testimonials.ts, media.ts
+  data/         clinic.ts, doctors.ts, treatments.ts, testimonials.ts, images.ts
   styles/       globals.css (brand tokens, components), animations.css
 supabase/migrations/   SQL migration for appointment_leads
 tests/functional.e2e.cjs   Functional test suite (see TESTING.md)

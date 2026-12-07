@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { clinicImages } from './clinicImagesPlugin'
 
 const TREATMENT_SLUGS = [
   'root-canal-treatment',
@@ -40,7 +41,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const siteUrl = (env.VITE_SITE_URL || 'https://www.drsubbasdentalclinic.com').replace(/\/$/, '')
   return {
-    plugins: [react(), tailwindcss(), seoFiles(siteUrl)],
+    plugins: [react(), tailwindcss(), clinicImages(), seoFiles(siteUrl)],
     build: {
       rollupOptions: {
         output: {

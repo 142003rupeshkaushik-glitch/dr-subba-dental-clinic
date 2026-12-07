@@ -5,6 +5,11 @@ import { track } from '../lib/analytics'
 import { useNav } from '../lib/navigation'
 import { LineReveal, Reveal } from './motion'
 import { OpenStatus } from './OpenStatus'
+import { SmartImage } from './SmartImage'
+import { resolveImage } from '../data/images'
+
+// Shown only once a real exterior photo is supplied (no stock stand-in: it would mislead visitors).
+const exterior = resolveImage('exterior')
 
 function MapEmbed() {
   // Defer loading the iframe until it's near the viewport (performance)
@@ -93,7 +98,7 @@ export function Location() {
                     <tr key={d.day} className={`border-t border-line first:border-0 ${d.day === today ? 'font-semibold text-secondary' : 'text-body'}`}>
                       <th scope="row" className="py-2 pr-3 text-left font-[inherit]">
                         {d.day}
-                        {d.day === today && <span className="ml-2 rounded-full bg-primary/20 px-2 py-0.5 text-[0.7rem] uppercase tracking-wider">Today</span>}
+                        {d.day === today && <span className="ml-2 rounded-full bg-white px-2 ring-1 ring-line py-0.5 text-[0.7rem] uppercase tracking-wider">Today</span>}
                       </th>
                       <td className="py-2 text-right">
                         {d.slots.length ? (
@@ -119,13 +124,16 @@ export function Location() {
               <a href={clinic.phone.tel} onClick={() => track('phone_call_click', { source: 'contact' })} className="btn btn-outline btn-sm">
                 <Phone size={16} /> Call Now
               </a>
-              <button type="button" className="btn btn-sky btn-sm" onClick={() => requestBooking({ source: 'contact' })}>
+              <button type="button" className="btn btn-sun btn-sm" onClick={() => requestBooking({ source: 'contact' })}>
                 <CalendarHeart size={16} /> Book Appointment
               </button>
             </div>
           </Reveal>
 
           <Reveal delay={0.1} className="flex flex-col gap-3">
+            {exterior && (
+              <SmartImage image={exterior} sizes="(min-width: 1024px) 45vw, 92vw" className="aspect-[16/9] w-full rounded-[22px]" />
+            )}
             <MapEmbed />
             <a href={links.mapsPlace} target="_blank" rel="noopener noreferrer" className="link-underline self-start text-sm font-medium text-secondary">
               Open in Google Maps ↗

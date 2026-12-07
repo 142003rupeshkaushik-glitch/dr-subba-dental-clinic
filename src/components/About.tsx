@@ -2,49 +2,41 @@ import { motion } from 'framer-motion'
 import { ArrowRight, CalendarHeart } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { clinic } from '../data/clinic'
-import { media } from '../data/media'
+import { resolveImage } from '../data/images'
+import { SmartImage } from './SmartImage'
 import { useNav } from '../lib/navigation'
 import { LineReveal, Reveal, ease } from './motion'
-import { SmileLine } from './Smile'
-import { ToothMark } from './Tooth'
+
+const aboutMain = resolveImage('interior')
+const aboutInset = resolveImage('treatmentRoom')
 
 export function AboutVisual() {
-  const photo = media.about
   return (
-    <motion.figure
-      className="relative aspect-[4/5] w-full overflow-hidden rounded-[40px] rounded-tl-[160px] bg-secondary"
-      initial={{ clipPath: 'inset(0 0 100% 0)' }}
-      whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
-      viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-      transition={{ duration: 1.3, ease }}
-    >
-      {photo ? (
-        <motion.img
-          src={photo.src}
-          alt={photo.alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover"
-          initial={{ scale: 1.15 }}
-          whileInView={{ scale: 1 }}
+    <div className="relative pb-10 pr-6 sm:pb-14 sm:pr-14">
+      <motion.div
+        className="relative"
+        initial={{ clipPath: 'inset(0 0 100% 0 round 32px 120px 32px 32px)' }}
+        whileInView={{ clipPath: 'inset(0 0 0% 0 round 32px 120px 32px 32px)' }}
+        viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+        transition={{ duration: 1.2, ease }}
+      >
+        <SmartImage image={aboutMain} reveal sizes="(min-width: 1024px) 40vw, 90vw" className="aspect-[4/5] w-full rounded-[32px_120px_32px_32px]" labelPosition="top-left" />
+      </motion.div>
+      {aboutInset && (
+        <motion.div
+          className="absolute bottom-0 right-0 w-[46%] rounded-[24px] bg-white p-2 shadow-[var(--shadow-lift)]"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.6, ease }}
-        />
-      ) : (
-        <div className="relative flex h-full flex-col justify-between p-8 text-white sm:p-10" role="img" aria-label="Illustrated panel with the clinic's motto">
-          <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_10%,rgba(96,193,229,.55),transparent_70%)]" />
-          <div className="absolute inset-0 opacity-[.15] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]" />
-          <ToothMark className="relative h-20 w-20 opacity-95" />
-          <div className="relative">
-            <SmileLine stroke="#60C1E5" className="w-28" width={6} delay={0.6} />
-            <p className="mt-5 font-serif text-[clamp(1.8rem,1.2rem+2vw,2.6rem)] leading-[1.1] text-white">
-              Every smile deserves exceptional care.
-            </p>
-            <p className="mt-4 text-sm uppercase tracking-[0.2em] text-white/70">{clinic.nameUpper}</p>
-          </div>
-        </div>
+          transition={{ duration: 0.9, ease, delay: 0.3 }}
+        >
+          <SmartImage image={aboutInset} sizes="(min-width: 1024px) 18vw, 44vw" className="aspect-square w-full rounded-[18px]" label={false} />
+        </motion.div>
       )}
-    </motion.figure>
+      <div className="absolute -left-3 bottom-28 hidden rounded-2xl bg-sun px-4 py-3 text-ink shadow-[var(--shadow-soft)] sm:block" aria-hidden="true">
+        <svg viewBox="0 0 120 40" className="w-16"><path d="M6 8 C 36 40, 84 40, 114 8" stroke="currentColor" strokeWidth="7" strokeLinecap="round" fill="none" /></svg>
+      </div>
+    </div>
   )
 }
 
@@ -55,8 +47,8 @@ export function About() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div className="relative order-2 lg:order-1">
           <AboutVisual />
-          <Reveal delay={0.3} className="relative mt-5 rounded-3xl bg-white p-5 shadow-[var(--shadow-lift)] ring-1 ring-line sm:absolute sm:-top-8 sm:right-4 sm:mt-0 sm:max-w-[15rem] lg:-right-6">
-            <p className="font-serif text-2xl text-secondary">Where Healthy Smiles Begin.</p>
+          <Reveal delay={0.3} className="relative mt-5 rounded-2xl bg-white p-5 shadow-[var(--shadow-lift)] ring-1 ring-line sm:absolute sm:-top-6 sm:right-0 sm:mt-0 sm:max-w-[15rem]">
+            <p className="font-serif text-2xl text-ink">Where Healthy Smiles Begin.</p>
             <p className="mt-2 text-sm text-muted">Block A5B, Janakpuri — {clinic.address.landmark}.</p>
           </Reveal>
         </div>
@@ -79,7 +71,7 @@ export function About() {
                 ['Care, unhurried', 'Time to ask questions at every visit.'],
                 ['Close to home', 'An easy-to-reach clinic in Janakpuri.'],
               ].map(([t, d]) => (
-                <li key={t} className="rounded-2xl border border-line bg-pale p-5">
+                <li key={t} className="rounded-2xl border border-line bg-pale p-5 transition duration-500 hover:border-brand/40 hover:bg-white">
                   <p className="font-semibold text-secondary">{t}</p>
                   <p className="mt-1 text-sm text-muted">{d}</p>
                 </li>

@@ -5,18 +5,23 @@ import { clinic } from '../data/clinic'
 import { publishedDoctors, type Doctor } from '../data/doctors'
 import { track } from '../lib/analytics'
 import { useNav } from '../lib/navigation'
+import { resolveImage } from '../data/images'
 import { Modal } from './Modal'
+import { SmartImage } from './SmartImage'
 import { SectionHeading, fadeUp, stagger } from './motion'
 
-function Portrait({ d, className = '' }: { d: Doctor; className?: string }) {
-  if (d.photo)
-    return <img src={d.photo} alt={`Portrait of ${d.name}`} loading="lazy" decoding="async" className={`h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-smooth)] group-hover:scale-105 ${className}`} />
+function Portrait({ d, className = '', sizes = '(min-width: 768px) 22vw, 90vw' }: { d: Doctor; className?: string; sizes?: string }) {
+  const img = resolveImage(d.imageKey)
+  if (img) return <SmartImage image={img} sizes={sizes} position="50% 25%" zoomOnHover label={false} className={`h-full w-full ${className}`} />
   // Monogram until the clinic provides a real photograph (no AI/stock faces).
   return (
-    <div className={`relative grid h-full w-full place-items-center overflow-hidden bg-gradient-to-br from-ice via-pale to-white ${className}`} role="img" aria-label={`${d.name} — photograph coming soon`}>
+    <div className={`relative grid h-full w-full place-items-center overflow-hidden bg-gradient-to-b from-surface to-pale ${className}`} role="img" aria-label={`${d.name} — photograph coming soon`}>
       <div className="absolute inset-0 dot-grid opacity-50" />
-      <div className="absolute -bottom-16 -right-16 h-56 w-56 rounded-full bg-primary/25 blur-2xl transition-transform duration-700 group-hover:scale-125" />
-      <span className="relative font-serif text-[5.5rem] leading-none text-secondary/90 transition-transform duration-700 group-hover:scale-110">{d.initials}</span>
+      <svg viewBox="0 0 200 60" className="absolute bottom-[18%] left-1/2 w-[46%] -translate-x-1/2" aria-hidden="true">
+        <path d="M10 10 C 60 60, 140 60, 190 10" stroke="var(--accent)" strokeWidth="12" strokeLinecap="round" fill="none" />
+      </svg>
+      <span className="relative font-serif text-[clamp(3.5rem,6vw,5.5rem)] leading-none text-secondary transition-transform duration-700 group-hover:scale-110">{d.initials}</span>
+      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.66rem] font-medium uppercase tracking-[0.16em] text-muted">Photo coming soon</span>
     </div>
   )
 }
@@ -26,8 +31,8 @@ function DoctorProfile({ d }: { d: Doctor }) {
   return (
     <div>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        <div className="group h-36 w-36 shrink-0 overflow-hidden rounded-[28px] ring-1 ring-line">
-          <Portrait d={d} />
+        <div className="group h-36 w-36 shrink-0 overflow-hidden rounded-[24px] ring-1 ring-line">
+          <Portrait d={d} sizes="144px" />
         </div>
         <div>
           <p className="eyebrow">{d.role}</p>
@@ -65,6 +70,7 @@ function DoctorProfile({ d }: { d: Doctor }) {
 }
 
 export function Doctors() {
+  const { requestBooking } = useNav()
   const [openId, setOpenId] = useState<string | null>(null)
   const current = publishedDoctors.find((d) => d.id === openId)
 
@@ -72,15 +78,20 @@ export function Doctors() {
     <section id="doctors" aria-labelledby="doctors-title" className="section-y relative bg-pale">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading titleId="doctors-title" eyebrow="Our doctors" lines={['Experienced Hands.', <em key="2" className="italic text-sky-ink">Thoughtful Care.</em>]} />
-          <p className="max-w-md text-muted">Meet the dentists who look after our patients — qualified professionals who believe good dentistry starts with listening.</p>
+          <SectionHeading titleId="doctors-title" eyebrow="Our doctors" lines={['Experienced Hands.', <em key="2" className="italic text-sky-ink">A Caring Approach.</em>]} />
+          <div className="max-w-md">
+            <p className="text-muted">Meet the dentists who look after our patients — qualified professionals who believe good dentistry starts with listening.</p>
+            <button type="button" className="btn btn-outline btn-sm mt-5" onClick={() => requestBooking({ source: 'doctors_section' })}>
+              <CalendarHeart size={16} /> Book with Our Team
+            </button>
+          </div>
         </div>
 
         <motion.ul className="mt-14 grid gap-6 md:grid-cols-2" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -10% 0px' }} variants={stagger(0.15)}>
           {publishedDoctors.map((d) => (
             <motion.li key={d.id} variants={fadeUp}>
-              <article className="group card flex h-full flex-col overflow-hidden p-3 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] sm:flex-row" data-cursor="card">
-                <div className="aspect-[4/3] overflow-hidden rounded-[22px] sm:aspect-auto sm:w-[44%]">
+              <article className="group card flex h-full flex-col overflow-hidden p-3 transition-all duration-500 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[var(--shadow-lift)] sm:flex-row" data-cursor="card">
+                <div className="aspect-[4/3] overflow-hidden rounded-[16px] sm:aspect-[4/5] sm:w-[44%]">
                   <Portrait d={d} />
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-7">
@@ -99,7 +110,7 @@ export function Doctors() {
                     aria-haspopup="dialog"
                   >
                     <span className="link-underline">View Profile</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-ice transition-all duration-500 group-hover:rotate-45 group-hover:bg-secondary group-hover:text-white">
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-surface transition-all duration-500 group-hover:rotate-45 group-hover:bg-sun group-hover:text-ink">
                       <ArrowUpRight size={16} />
                     </span>
                   </button>

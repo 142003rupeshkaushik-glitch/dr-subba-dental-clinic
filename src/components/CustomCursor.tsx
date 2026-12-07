@@ -75,8 +75,8 @@ export function CustomCursor() {
           height: size,
           opacity: visible ? 1 : 0,
           scale: down ? 0.85 : 1,
-          backgroundColor: mode === 'button' ? 'rgba(96,193,229,0.22)' : mode === 'card' ? 'rgba(96,193,229,0.12)' : 'rgba(255,255,255,0)',
-          borderColor: mode === 'default' ? 'rgba(0,90,156,0.55)' : 'rgba(96,193,229,0.9)',
+          backgroundColor: mode === 'button' ? 'rgba(101,208,244,0.22)' : mode === 'card' ? 'rgba(101,208,244,0.12)' : 'rgba(255,255,255,0)',
+          borderColor: mode === 'default' ? 'rgba(15,103,198,0.55)' : 'rgba(35,145,255,0.9)',
         }}
         transition={{ type: 'spring', stiffness: 300, damping: 24 }}
       >

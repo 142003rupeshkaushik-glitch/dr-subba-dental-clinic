@@ -1,9 +1,12 @@
+import type { ClinicImageKey } from './images'
+
 /**
  * Doctor profiles. Only clinic-provided facts. Never add fabricated
  * achievements, photos or qualifications.
  *
- * photo: path under /public (e.g. '/images/doctors/neelam-subba.webp').
- * Leave null until the clinic supplies a real photograph — a monogram is shown instead.
+ * imageKey: slot in src/data/images.ts. Add the real portrait to
+ * public/images/clinic/ (e.g. doctor-neelam.jpg) — until then a monogram is shown.
+ * Never use stock or AI-generated faces for a doctor.
  */
 export type Doctor = {
   id: string
@@ -13,7 +16,7 @@ export type Doctor = {
   experience?: string // VERIFY
   role: string
   intro: string
-  photo: string | null
+  imageKey: ClinicImageKey
   published: boolean
 }
 
@@ -27,7 +30,7 @@ export const doctors: Doctor[] = [
     role: 'Dental Surgeon',
     intro:
       'Dr. Neelam Subba believes in a calm, considered approach to dentistry — taking time to understand each concern and explain the options clearly before any treatment begins.',
-    photo: null,
+    imageKey: 'doctorNeelam',
     published: true,
   },
   {
@@ -38,7 +41,7 @@ export const doctors: Doctor[] = [
     role: 'Dental Surgeon',
     intro:
       'Dr. Prithvi Subba works alongside the clinic team to deliver attentive, everyday dental care, with a focus on clear communication and patient comfort.',
-    photo: null,
+    imageKey: 'doctorPrithvi',
     published: true,
   },
   {
@@ -48,7 +51,7 @@ export const doctors: Doctor[] = [
     qualifications: [],
     role: 'Dentist',
     intro: '',
-    photo: null,
+    imageKey: 'doctorSachin',
     published: false, // Publish only after the clinic confirms profile & association.
   },
 ]

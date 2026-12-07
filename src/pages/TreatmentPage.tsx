@@ -5,6 +5,7 @@ import { Reveal } from '../components/motion'
 import { TreatmentIcon } from '../components/Tooth'
 import { clinic } from '../data/clinic'
 import { getTreatment, treatments } from '../data/treatments'
+import { treatmentImages } from '../data/images'
 import { track } from '../lib/analytics'
 import { useNav } from '../lib/navigation'
 import { useSeo } from '../lib/seo'
@@ -61,10 +62,22 @@ export default function TreatmentPage() {
         lines={[t.name]}
         lede={t.overview}
         aside={
-          <div className="card p-7">
-            <div className="grid h-20 w-20 place-items-center rounded-[22px] bg-ice text-secondary">
-              <TreatmentIcon name={t.icon} className="h-11 w-11" />
-            </div>
+          <div className="card overflow-hidden p-0">
+            {treatmentImages[t.slug] && (
+              <div className="relative aspect-[16/10]">
+                <img
+                  src={`${treatmentImages[t.slug].base}-sm.webp`}
+                  srcSet={`${treatmentImages[t.slug].base}-sm.webp 640w, ${treatmentImages[t.slug].base}.webp 1280w`}
+                  sizes="(min-width: 1024px) 30vw, 92vw"
+                  alt={treatmentImages[t.slug].alt}
+                  className="h-full w-full object-cover"
+                />
+                <span className="absolute -bottom-6 left-7 grid h-14 w-14 place-items-center rounded-2xl bg-sun text-ink shadow-[var(--shadow-soft)]">
+                  <TreatmentIcon name={t.icon} className="h-8 w-8" />
+                </span>
+              </div>
+            )}
+            <div className="p-7 pt-9">
             <p className="mt-5 font-serif text-2xl text-secondary">Considering {t.name.toLowerCase()}?</p>
             <p className="mt-2 text-sm text-muted">Book a consultation and we&rsquo;ll explain whether it&rsquo;s right for you.</p>
             <div className="mt-6 grid gap-3">
@@ -74,6 +87,7 @@ export default function TreatmentPage() {
               <a href={clinic.phone.tel} className="btn btn-outline btn-sm" onClick={() => track('phone_call_click', { source: 'treatment_page' })}>
                 <Phone size={16} /> Call {clinic.phone.display}
               </a>
+            </div>
             </div>
           </div>
         }

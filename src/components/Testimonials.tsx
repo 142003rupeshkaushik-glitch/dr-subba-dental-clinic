@@ -10,7 +10,8 @@ import { Counter } from './Counter'
 function RatingSummary() {
   return (
     <div className="card relative overflow-hidden p-8 sm:p-10">
-      <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-ice" aria-hidden="true" />
+      <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-surface" aria-hidden="true" />
+      <svg viewBox="0 0 200 60" className="absolute right-6 top-8 w-24" aria-hidden="true"><path d="M10 10 C 60 60, 140 60, 190 10" stroke="var(--accent)" strokeWidth="10" strokeLinecap="round" fill="none" /></svg>
       <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-muted">Google Rating</p>
       <p className="relative mt-3 flex items-end gap-2 font-serif text-7xl leading-none text-secondary">
         <Counter to={clinic.rating.value} decimals={1} />
@@ -30,13 +31,13 @@ function RatingSummary() {
 function ShareExperience() {
   return (
     <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-secondary p-8 text-white sm:p-10">
-      <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-primary/40 blur-3xl" aria-hidden="true" />
-      <Quote className="relative text-primary" size={40} aria-hidden="true" />
+      <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-sky/40 blur-3xl" aria-hidden="true" />
+      <Quote className="relative text-sun" size={40} aria-hidden="true" />
       <div className="relative">
         <p className="mt-6 font-serif text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] leading-tight text-white">Visited us recently? Your words help others find good care.</p>
         <p className="mt-4 text-white/75">Patient reviews are shared publicly on our Google Business listing.</p>
       </div>
-      <a href={links.googleReviews} target="_blank" rel="noopener noreferrer" className="btn btn-sky btn-sm relative mt-8 self-start">
+      <a href={links.googleReviews} target="_blank" rel="noopener noreferrer" className="btn btn-sun btn-sm relative mt-8 self-start">
         Share Your Experience <ExternalLink size={15} />
       </a>
     </div>
