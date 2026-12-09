@@ -20,7 +20,8 @@ Nothing below has been invented. Each item is either shown with information the 
 - [ ] Privacy Policy text: have it reviewed for the clinic's actual data practices and retention period.
 
 ## Images
-- [ ] **Replace stock with clinic photos**: add real photos to `public/images/clinic/` using the names in its README. They replace the "Representative image" stock automatically on the next build.
+- [ ] **Replace stock with clinic photos**: add real photos to `public/images/clinic/` using the names in its README. They replace the temporary stock photos automatically on the next build.
+- [ ] **Hero photo**: confirm the source/licence of the client-supplied hero image and supply a higher-resolution copy (≥1200 px wide).
 - [ ] **Verify stock licences**: open each Pexels page in `IMAGE_CREDITS.md`, confirm the Pexels License and record photographer credits. This could not be checked from the build environment.
 
 ## Hidden until confirmed

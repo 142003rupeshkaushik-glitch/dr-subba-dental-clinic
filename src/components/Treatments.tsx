@@ -9,7 +9,7 @@ import { SectionHeading, fadeUp, stagger } from './motion'
 import { TreatmentIcon } from './Tooth'
 import { treatmentImages } from '../data/images'
 
-export function TreatmentCard({ t, index }: { t: Treatment; index: number }) {
+export function TreatmentCard({ t }: { t: Treatment }) {
   const { requestBooking } = useNav()
   const img = treatmentImages[t.slug]
   return (
@@ -32,9 +32,6 @@ export function TreatmentCard({ t, index }: { t: Treatment; index: number }) {
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
-          <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 font-serif text-sm text-secondary backdrop-blur" aria-hidden="true">
-            {String(index + 1).padStart(2, '0')}
-          </span>
         </div>
           <span className="absolute -bottom-6 right-5 grid h-14 w-14 place-items-center rounded-2xl bg-white text-secondary shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors duration-500 group-hover:bg-sun group-hover:text-ink">
             <TreatmentIcon name={t.icon} className="h-8 w-8" />
@@ -80,8 +77,8 @@ export function Treatments() {
           lede="Explore dental care options designed to support healthier smiles and confident living."
         />
         <motion.ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -8% 0px' }} variants={stagger(0.08)}>
-          {treatments.map((t, i) => (
-            <TreatmentCard key={t.slug} t={t} index={i} />
+          {treatments.map((t) => (
+            <TreatmentCard key={t.slug} t={t} />
           ))}
           <motion.li variants={fadeUp} className="h-full">
             <div className="relative flex h-full min-h-[22rem] flex-col justify-between overflow-hidden rounded-[22px] bg-secondary p-7 text-white">

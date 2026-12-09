@@ -156,10 +156,9 @@ export function Hero() {
               image={heroImage}
               priority
               sizes="(min-width: 1024px) 46vw, 92vw"
-              position="42% 40%"
-              className="aspect-[5/4] w-full rounded-[40px_140px_40px_40px] lg:aspect-[6/5]"
+              position="50% 30%"
+              className="aspect-[4/5] w-full rounded-[40px_140px_40px_40px] lg:aspect-[5/6]"
               imgClassName="scale-[1.02]"
-              labelPosition="top-left"
             />
           </motion.div>
 

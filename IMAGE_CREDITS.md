@@ -9,8 +9,9 @@ The build finds them automatically through the `virtual:clinic-images` Vite plug
 temporary images below. No code change is needed. Doctor portraits and the clinic exterior have
 **no stock fallback**: doctors show a monogram, and the exterior photo is hidden until a real one exists.
 
-None of the current images show Dr Subba's Dental Clinic, its staff or its doctors. Every stock image
-on the site carries a visible **"Representative image"** label.
+None of the current images show Dr Subba's Dental Clinic, its staff or its doctors. At the clinic's
+request they are shown without an on-image "Representative image" label, so swap them for real
+clinic photos as soon as possible.
 
 ## Temporary stock photographs (`public/images/stock/`)
 
@@ -19,7 +20,7 @@ wide (the `-sm` variant is 640–800 px wide).
 
 | File (`.webp` + `-sm.webp`) | Pexels photo ID | Photo page | Used for |
 |---|---|---|---|
-| hero-temporary | 5355723 | https://www.pexels.com/photo/5355723/ | Home hero |
+| hero-temporary | — (supplied by the clinic, 9 Dec 2026) | Source not recorded | Home hero |
 | dental-consultation | 4269204 | https://www.pexels.com/photo/4269204/ | Appointment aside, "General Consultation" card, About gallery |
 | treatment-temporary | 287237 | https://www.pexels.com/photo/287237/ | About inset (treatment room) |
 | doctor-patient | 3845983 | https://www.pexels.com/photo/3845983/ | Why Choose Us |
@@ -30,6 +31,10 @@ wide (the `-sm` variant is 640–800 px wide).
 | treatment-fillings | 6627660 | https://www.pexels.com/photo/6627660/ | Dental Fillings card/page |
 | treatment-laminates | 12746003 | https://www.pexels.com/photo/12746003/ | Laminates card/page |
 | treatment-inlays | 305566 | https://www.pexels.com/photo/305566/ | Inlays & Onlays card/page, equipment fallback |
+
+**Hero photo:** supplied by the clinic owner. Its source and licence were not provided; confirm the
+clinic has the right to use it. It is only 352 × 626 px, so it looks soft on large screens; a higher-resolution
+version (at least 1200 px wide) is recommended.
 
 ### Licence status: VERIFY BEFORE LAUNCH
 

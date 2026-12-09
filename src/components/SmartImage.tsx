@@ -5,8 +5,7 @@ import { ease } from './motion'
 
 /**
  * Renders a resolved image inside a fixed frame (the frame owns the size, so a
- * missing or failed image never shifts the layout). Shows a discreet
- * "Representative image" label for temporary stock photos.
+ * missing or failed image never shifts the layout).
  */
 export function SmartImage({
   image,
@@ -15,19 +14,15 @@ export function SmartImage({
   imgClassName = '',
   priority = false,
   position = 'center',
-  label = true,
   zoomOnHover = false,
   reveal = false,
-  labelPosition = 'bottom-left',
 }: {
-  labelPosition?: 'bottom-left' | 'top-left' | 'bottom-right' | 'top-right'
   image: ResolvedImage | null
   sizes: string
   className?: string
   imgClassName?: string
   priority?: boolean
   position?: string
-  label?: boolean
   zoomOnHover?: boolean
   reveal?: boolean
 }) {
@@ -54,13 +49,6 @@ export function SmartImage({
         />
       )}
       {!show && <div className="absolute inset-0 dot-grid opacity-60" aria-hidden="true" />}
-      {show && image.representative && label && (
-        <span className={`absolute z-[1] rounded-full ${labelPosition === 'top-left' ? 'left-4 top-4' : labelPosition === 'bottom-right' ? 'bottom-3 right-3' : labelPosition === 'top-right' ? 'right-4 top-4' : 'bottom-3 left-3'}`} data-label="representative">
-          <span className="block rounded-full bg-white/85 px-2.5 py-1 text-[0.66rem] font-medium tracking-wide text-body backdrop-blur">
-          Representative image
-          </span>
-        </span>
-      )}
     </div>
   )
 }

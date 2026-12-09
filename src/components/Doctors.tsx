@@ -12,7 +12,7 @@ import { SectionHeading, fadeUp, stagger } from './motion'
 
 function Portrait({ d, className = '', sizes = '(min-width: 768px) 22vw, 90vw' }: { d: Doctor; className?: string; sizes?: string }) {
   const img = resolveImage(d.imageKey)
-  if (img) return <SmartImage image={img} sizes={sizes} position="50% 25%" zoomOnHover label={false} className={`h-full w-full ${className}`} />
+  if (img) return <SmartImage image={img} sizes={sizes} position="50% 25%" zoomOnHover className={`h-full w-full ${className}`} />
   // Monogram until the clinic provides a real photograph (no AI/stock faces).
   return (
     <div className={`relative grid h-full w-full place-items-center overflow-hidden bg-gradient-to-b from-surface to-pale ${className}`} role="img" aria-label={`${d.name} — photograph coming soon`}>

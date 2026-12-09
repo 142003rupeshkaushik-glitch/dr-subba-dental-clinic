@@ -20,7 +20,7 @@ export function AboutVisual() {
         viewport={{ once: true, margin: '0px 0px -15% 0px' }}
         transition={{ duration: 1.2, ease }}
       >
-        <SmartImage image={aboutMain} reveal sizes="(min-width: 1024px) 40vw, 90vw" className="aspect-[4/5] w-full rounded-[32px_120px_32px_32px]" labelPosition="top-left" />
+        <SmartImage image={aboutMain} reveal sizes="(min-width: 1024px) 40vw, 90vw" className="aspect-[4/5] w-full rounded-[32px_120px_32px_32px]" />
       </motion.div>
       {aboutInset && (
         <motion.div
@@ -30,7 +30,7 @@ export function AboutVisual() {
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease, delay: 0.3 }}
         >
-          <SmartImage image={aboutInset} sizes="(min-width: 1024px) 18vw, 44vw" className="aspect-square w-full rounded-[18px]" label={false} />
+          <SmartImage image={aboutInset} sizes="(min-width: 1024px) 18vw, 44vw" className="aspect-square w-full rounded-[18px]" />
         </motion.div>
       )}
       <div className="absolute -left-3 bottom-28 hidden rounded-2xl bg-sun px-4 py-3 text-ink shadow-[var(--shadow-soft)] sm:block" aria-hidden="true">

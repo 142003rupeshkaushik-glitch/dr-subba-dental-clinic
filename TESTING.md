@@ -9,7 +9,7 @@ The full suite was re-run after the palette, hero, image-system and section rede
   - Desktop: performance 99, accessibility 100, best practices 100, SEO 100. LCP 0.4 s, CLS 0.07.
 - **Overflow:** none at 1440, 1280, 1024, 768, 390 or 360 px on `/`, `/about`, a treatment page or `/contact`.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, no heading, text, image or control is left at zero opacity, and every clip-path reveal ends fully open.
-- **Stock images:** each one carries a "Representative image" label. Doctor portraits fall back to a monogram, and the exterior photo is hidden until a real one is supplied.
+- **Stock images:** shown without an on-image label (removed at the clinic's request, 9 Dec 2026). Doctor portraits fall back to a monogram, and the exterior photo is hidden until a real one is supplied.
 
 The original report follows.
 

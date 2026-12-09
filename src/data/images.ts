@@ -9,7 +9,7 @@ import { availableClinicImages } from 'virtual:clinic-images'
  * temporary image in exactly the same frame — no redesign, no code change.
  *
  * Temporary images (public/images/stock/) are licensed stock photos (see
- * IMAGE_CREDITS.md). They are always labelled "Representative image" on the
+ * IMAGE_CREDITS.md). Historically labelled "Representative image" on the
  * site so they are never mistaken for the clinic or its team.
  *
  * Slots with `fallback: null` show nothing (or a neutral design element)
@@ -37,7 +37,7 @@ const stock = (name: string, alt: string, hasPeople = false): Stock => ({ base: 
 
 /** Temporary licensed images per slot (null = no stand-in; slot stays hidden/neutral). */
 const fallbacks: Record<ClinicImageKey, Stock | null> = {
-  hero: stock('hero-temporary', 'A dentist using a dental model to explain treatment to a patient', true),
+  hero: stock('hero-temporary', 'A smiling patient in the dental chair with her dentist holding a mirror', true),
   exterior: null,
   reception: null,
   treatmentRoom: stock('treatment-temporary', 'A modern dental treatment room with a dental chair'),
@@ -81,11 +81,10 @@ export function resolveImage(key: ClinicImageKey): ResolvedImage | null {
   if (real) return { src: `/images/clinic/${real}`, alt: clinicAlt[key], representative: false }
   const fb = fallbacks[key]
   if (!fb) return null
-  const big = key === 'hero' ? 1600 : 1280
-  const small = key === 'hero' ? 800 : 640
   return {
     src: `${fb.base}.webp`,
-    srcSet: `${fb.base}-sm.webp ${small}w, ${fb.base}.webp ${big}w`,
+    // the hero photo is a single small, client-supplied file: no responsive variants
+    srcSet: key === 'hero' ? undefined : `${fb.base}-sm.webp 640w, ${fb.base}.webp 1280w`,
     alt: fb.alt,
     representative: true,
   }

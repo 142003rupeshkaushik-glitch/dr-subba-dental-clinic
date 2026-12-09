@@ -75,7 +75,7 @@ If you add or rename a treatment, update `src/data/treatments.ts`, the `TREATMEN
   for example `hero-clinic.jpg` or `doctor-neelam.jpg`. The `clinicImagesPlugin.ts` Vite plugin detects them
   at build time, and in dev it watches the folder. `src/data/images.ts` (`resolveImage`) prefers a real photo
   and falls back to temporary stock.
-- **Stock**: the images in `public/images/stock/` always carry a "Representative image" label. Their sources
+- **Stock**: the images in `public/images/stock/` are temporary stand-ins (no on-image label, at the clinic's request). Their sources
   and licence status are listed in [`IMAGE_CREDITS.md`](IMAGE_CREDITS.md). Doctors and the exterior have no
   stock fallback.
 
