@@ -46,7 +46,7 @@ const fallbacks: Record<ClinicImageKey, Stock | null> = {
   doctorNeelam: null,
   doctorPrithvi: null,
   doctorSachin: null,
-  doctorPatient: stock('doctor-patient', 'A dentist talking with a patient seated in the dental chair', true),
+  doctorPatient: stock('doctor-patient', 'Close-up of a dental check-up, with a mirror and probe examining healthy teeth', true),
   consultation: stock('dental-consultation', 'A dentist reviewing an X-ray with a patient', true),
 }
 
@@ -83,7 +83,12 @@ export function resolveImage(key: ClinicImageKey): ResolvedImage | null {
   if (!fb) return null
   return {
     src: `${fb.base}.webp`,
-    srcSet: key === 'hero' ? `${fb.base}-sm.webp 640w, ${fb.base}.webp 1024w` : `${fb.base}-sm.webp 640w, ${fb.base}.webp 1280w`,
+    srcSet:
+      key === 'hero'
+        ? `${fb.base}-sm.webp 640w, ${fb.base}.webp 1024w`
+        : key === 'doctorPatient'
+          ? `${fb.base}-sm.webp 700w, ${fb.base}.webp 1400w`
+          : `${fb.base}-sm.webp 640w, ${fb.base}.webp 1280w`,
     alt: fb.alt,
     representative: true,
   }

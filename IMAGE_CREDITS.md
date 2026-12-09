@@ -23,7 +23,7 @@ wide (the `-sm` variant is 640–800 px wide).
 | hero-temporary | — (supplied by the clinic, 9 Dec 2026) | Source not recorded | Home hero |
 | dental-consultation | 4269204 | https://www.pexels.com/photo/4269204/ | Appointment aside, "General Consultation" card, About gallery |
 | treatment-temporary | 287237 | https://www.pexels.com/photo/287237/ | About inset (treatment room) |
-| doctor-patient | 3845983 | https://www.pexels.com/photo/3845983/ | Why Choose Us |
+| doctor-patient | — (supplied by the clinic, 9 Dec 2026; 486 × 398 px original, upscaled 4× with the EDSR super-resolution model) | Source not recorded | Why Choose Us |
 | clinic-interior | 4269276 | https://www.pexels.com/photo/4269276/ | About section main image |
 | treatment-root-canal | 6529217 | https://www.pexels.com/photo/6529217/ | Root Canal card/page |
 | treatment-implants | 4687905 | https://www.pexels.com/photo/4687905/ | Dental Implants card/page |
