@@ -35,7 +35,7 @@ export function clinicImages(): Plugin {
       const real = files.find((f) => f.replace(EXT, '') === 'hero-clinic')
       const tag = real
         ? `<link rel="preload" as="image" href="/images/clinic/${real}" fetchpriority="high" />`
-        : `<link rel="preload" as="image" href="/images/stock/hero-temporary.webp" fetchpriority="high" />`
+        : `<link rel="preload" as="image" href="/images/stock/hero-temporary.webp" imagesrcset="/images/stock/hero-temporary-sm.webp 640w, /images/stock/hero-temporary.webp 1024w" imagesizes="(min-width: 1024px) 46vw, 92vw" fetchpriority="high" />`
       return html.replace('</head>', `    ${tag}\n  </head>`)
     },
     configureServer(server) {

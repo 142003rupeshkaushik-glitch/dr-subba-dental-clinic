@@ -83,8 +83,7 @@ export function resolveImage(key: ClinicImageKey): ResolvedImage | null {
   if (!fb) return null
   return {
     src: `${fb.base}.webp`,
-    // the hero photo is a single small, client-supplied file: no responsive variants
-    srcSet: key === 'hero' ? undefined : `${fb.base}-sm.webp 640w, ${fb.base}.webp 1280w`,
+    srcSet: key === 'hero' ? `${fb.base}-sm.webp 640w, ${fb.base}.webp 1024w` : `${fb.base}-sm.webp 640w, ${fb.base}.webp 1280w`,
     alt: fb.alt,
     representative: true,
   }

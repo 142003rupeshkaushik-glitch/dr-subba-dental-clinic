@@ -33,8 +33,7 @@ wide (the `-sm` variant is 640–800 px wide).
 | treatment-inlays | 305566 | https://www.pexels.com/photo/305566/ | Inlays & Onlays card/page, equipment fallback |
 
 **Hero photo:** supplied by the clinic owner. Its source and licence were not provided; confirm the
-clinic has the right to use it. It is only 352 × 626 px, so it looks soft on large screens; a higher-resolution
-version (at least 1200 px wide) is recommended.
+clinic has the right to use it. Replaced with an HD copy (1024 × 1536 px) on 9 Dec 2026, served at 1024 px and 640 px wide.
 
 ### Licence status: VERIFY BEFORE LAUNCH
 
