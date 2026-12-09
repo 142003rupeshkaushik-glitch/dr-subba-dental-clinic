@@ -46,7 +46,7 @@ const fallbacks: Record<ClinicImageKey, Stock | null> = {
   doctorNeelam: null,
   doctorPrithvi: null,
   doctorSachin: null,
-  doctorPatient: stock('doctor-patient', 'Close-up of a dental check-up, with a mirror and probe examining healthy teeth', true),
+  doctorPatient: stock('doctor-patient', 'Close-up of a smiling patient during a dental check-up, with a gloved hand holding a mirror and probe', true),
   consultation: stock('dental-consultation', 'A dentist reviewing an X-ray with a patient', true),
 }
 

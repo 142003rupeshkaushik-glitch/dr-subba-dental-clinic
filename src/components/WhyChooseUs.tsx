@@ -26,7 +26,7 @@ export function WhyChooseUs() {
     <section ref={ref} aria-labelledby="why-title" className="section-y relative overflow-hidden bg-pale">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <motion.div style={{ y }} className="relative pb-8">
-          <SmartImage image={whyImage} reveal sizes="(min-width: 1024px) 44vw, 92vw" position="60% 50%" className="aspect-square w-full rounded-[120px_32px_32px_32px]" />
+          <SmartImage image={whyImage} reveal sizes="(min-width: 1024px) 44vw, 92vw" position="50% 38%" className="aspect-square w-full rounded-[120px_32px_32px_32px]" />
           <div className="absolute -bottom-6 left-4 right-10 rounded-2xl bg-secondary p-6 text-white shadow-[var(--shadow-lift)] sm:left-8 sm:right-auto sm:max-w-sm">
             <SmileLine stroke="#FFF83F" className="w-20" width={7} />
             <p className="mt-3 font-serif text-[clamp(1.35rem,1.1rem+1vw,1.9rem)] leading-tight text-white">Creating healthier smiles, one visit at a time.</p>
